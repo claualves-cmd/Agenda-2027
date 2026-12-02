@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eee5dc">
+<meta name="theme-color" content="#dce7f2">
 <title>A Agenda da Raquel</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Great+Vibes&family=Nunito:wght@400;500;600;700&display=swap');
@@ -13,13 +13,25 @@
   --cream:#f8f2e9;--paper:#fffdf7;--sage:#879783;
   --ink:#51464a;--gold:#bd9c66;--muted:#a69a91;
   --shadow:0 16px 40px #59434a24;
+
+  --blue-deep:#2d5278;
+  --blue-mid:#4d79a6;
+  --blue-soft:#eaf2fa;
+  --blue-line:#cfe0f2;
+  --blue-ink:#243952;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
   margin:0;min-height:100vh;color:var(--ink);
-  background:
-    radial-gradient(ellipse at 10% 10%,#ffffffa8,transparent 35%),
-    linear-gradient(135deg,#e9dcd5,#f4eae1 50%,#e5d9d2);
+  /* Papel de parede subtil com padrão geométrico/botânico azul-acinzentado */
+  background-color:#e4ecf4;
+  background-image:
+    radial-gradient(circle at 18% 12%, #ffffff9c 0%, transparent 42%),
+    radial-gradient(circle at 85% 88%, #b8cde270 0%, transparent 45%),
+    repeating-linear-gradient(45deg, #6c93ba12 0px, #6c93ba12 1px, transparent 1px, transparent 22px),
+    repeating-linear-gradient(-45deg, #6c93ba12 0px, #6c93ba12 1px, transparent 1px, transparent 22px),
+    linear-gradient(155deg, #e8eff6 0%, #dce7f2 52%, #cedde9 100%);
+  background-attachment: fixed;
   font-family:Nunito,sans-serif;
   overflow-x:hidden;
 }
@@ -34,74 +46,42 @@ header{text-align:center;padding:6px 0 14px}
 }
 .subtitle{
   font-family:"Cormorant Garamond",serif;font-size:18px;
-  letter-spacing:3px;color:#8f7775;margin-top:1px;
+  letter-spacing:3px;color:#6e7f91;margin-top:1px;
 }
 .ornament{color:var(--gold);letter-spacing:8px;margin-top:6px;font-size:13px}
 
 /* BARRA DE FERRAMENTAS DA PÁGINA */
 .writing-bar{
-  display:none;
-  max-width:950px;
-  margin:0 auto 12px;
-  padding:8px 14px;
-  background:#fffaf4e8;
-  border:1px solid #e6d6cb;
-  border-radius:16px;
-  box-shadow:0 6px 20px #59434a14;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  flex-wrap:wrap;
+  display:none;max-width:950px;margin:0 auto 12px;padding:8px 14px;
+  background:#f4f8fcdd;border:1px solid #c9daeb;border-radius:16px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 6px 20px #2d527814;align-items:center;
+  justify-content:space-between;gap:8px;flex-wrap:wrap;
 }
 .writing-bar.visible{display:flex}
 .tool-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pill-btn{
-  border:1px solid #e3d2c8;
-  background:#fffdf9;
-  color:var(--rose-dark);
-  border-radius:20px;
-  padding:5px 12px;
-  font-size:12px;
-  font-weight:600;
-  display:inline-flex;
-  align-items:center;
-  gap:5px;
+  border:1px solid #c5d8ea;background:#fbfdff;color:var(--blue-deep);
+  border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;
 }
-.pill-btn.active{
-  background:var(--rose);
-  color:#fff;
-  border-color:var(--rose);
-}
+.pill-btn.active{background:var(--blue-mid);color:#fff;border-color:var(--blue-mid)}
 .ink-swatch{
-  width:20px;height:20px;border-radius:50%;
-  border:2px solid #fff;box-shadow:0 0 0 1px #d5c2b6;
-  padding:0;
+  width:20px;height:20px;border-radius:50%;border:2px solid #fff;
+  box-shadow:0 0 0 1px #b8cde2;padding:0;
 }
-.ink-swatch.active{transform:scale(1.15);box-shadow:0 0 0 2px var(--rose-dark)}
+.ink-swatch.active{transform:scale(1.15);box-shadow:0 0 0 2px var(--blue-deep)}
 
 /* LIVRO E CAPA FECHADA */
 .book-wrap{perspective:1800px;max-width:950px;margin:0 auto;position:relative}
 .cover-overlay{
-  position:relative;
-  max-width:440px;
-  min-height:560px;
-  margin:0 auto;
+  position:relative;max-width:440px;min-height:560px;margin:0 auto;
   border-radius:10px 20px 20px 10px;
   background:linear-gradient(145deg,#8d5661 0%,var(--rose-dark) 58%,#663c46 100%);
-  padding:22px;
-  box-shadow:
-    -7px 0 0 #57313a,
-    0 24px 50px #59434a45,
-    inset 0 0 35px #00000024;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  color:#f9e8d2;
-  transform-origin:left center;
-  transition:transform .8s cubic-bezier(.645,.045,.355,1),opacity .4s ease;
-  z-index:20;
+  padding:22px;box-shadow:-7px 0 0 #57313a,0 24px 50px #2d527836,inset 0 0 35px #00000024;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:#f9e8d2;transform-origin:left center;
+  transition:transform .8s cubic-bezier(.645,.045,.355,1),opacity .4s ease;z-index:20;
 }
 .cover-overlay:before{
   content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;
@@ -112,17 +92,13 @@ header{text-align:center;padding:6px 0 14px}
   background:#4e2b33;box-shadow:-2px 0 6px #00000033;
 }
 .cover-ribbon{
-  position:absolute;bottom:-14px;left:45%;
-  width:18px;height:28px;background:var(--gold);
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+  position:absolute;bottom:-14px;left:45%;width:18px;height:28px;
+  background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
 }
 .cover-inner{
-  border:1.5px solid #e6c88d8c;
-  border-radius:12px;
-  width:100%;height:100%;
-  min-height:510px;
-  padding:28px 20px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:1.5px solid #e6c88d8c;border-radius:12px;width:100%;height:100%;
+  min-height:510px;padding:28px 20px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
 }
 .cover-script{font-family:"Great Vibes",cursive;font-size:46px;line-height:1.15;color:#fff2df}
 .cover-year{font-family:"Cormorant Garamond",serif;font-size:48px;letter-spacing:6px;margin:8px 0;color:#ebd09a;font-weight:600}
@@ -132,190 +108,251 @@ header{text-align:center;padding:6px 0 14px}
   border-radius:24px;padding:9px 20px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
 }
 .cover-overlay.opened{
-  transform:rotateY(-165deg);
-  opacity:0;
-  pointer-events:none;
-  position:absolute;
-  inset:0;
-  max-width:none;
-  min-height:0;
+  transform:rotateY(-165deg);opacity:0;pointer-events:none;
+  position:absolute;inset:0;max-width:none;min-height:0;
 }
 
 .book{
-  display:none;
-  position:relative;grid-template-columns:1fr 1fr;
-  min-height:590px;border-radius:8px 15px 15px 8px;
-  background:#d8c6b6;padding:13px;
-  box-shadow:0 22px 50px #604b4530,0 4px 10px #604b4520;
+  display:none;position:relative;grid-template-columns:1fr 1fr;min-height:590px;
+  border-radius:8px 15px 15px 8px;background:#c5d6e6;padding:13px;
+  box-shadow:0 22px 50px #2746662c,0 4px 10px #2746661c;
 }
 .book.open{display:grid}
 .book:before{
   content:"";position:absolute;left:50%;top:13px;bottom:13px;width:17px;
   transform:translateX(-50%);
-  background:linear-gradient(90deg,#d2c2b2,#f4e9dc 48%,#c9b8a9);
-  z-index:3;box-shadow:0 0 8px #725e5030;
+  background:linear-gradient(90deg,#bdd0e2,#eef5fc 48%,#b4c8dc);
+  z-index:3;box-shadow:0 0 8px #2d527824;
 }
 .page{
-  min-width:0;position:relative;background:var(--paper);
-  padding:22px 24px 24px;overflow:hidden;
-  background-image:repeating-linear-gradient(0deg,transparent 0,transparent 31px,#c9b9a31a 32px);
+  min-width:0;position:relative;background:#fbfdff;padding:22px 24px 24px;
+  overflow:hidden;
+  background-image:repeating-linear-gradient(0deg,transparent 0,transparent 31px,#6c93ba16 32px);
 }
-.page.left{border-radius:5px 0 0 5px;box-shadow:inset -8px 0 15px #8c756018}
-.page.right{border-radius:0 7px 7px 0;box-shadow:inset 8px 0 15px #8c756018}
-.page-heading{
-  font-family:"Cormorant Garamond",serif;text-align:center;
-  color:var(--rose-dark);font-size:27px;font-weight:600;
-}
-.page-sub{text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px;margin:3px 0 15px}
+.page.left{border-radius:5px 0 0 5px;box-shadow:inset -8px 0 15px #4d79a618}
+.page.right{border-radius:0 7px 7px 0;box-shadow:inset 8px 0 15px #4d79a618}
+.page-heading{font-family:"Cormorant Garamond",serif;text-align:center;color:var(--blue-deep);font-size:27px;font-weight:600}
+.page-sub{text-align:center;color:#7c90a6;font-size:11px;letter-spacing:2px;margin:3px 0 15px}
 .month-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .month-nav button,.small-btn{
-  border:1px solid #e6d7cd;background:#fffaf4;color:var(--rose-dark);
+  border:1px solid #cfe0f2;background:#f4f9fe;color:var(--blue-deep);
   border-radius:50%;width:34px;height:34px;font-size:18px;
 }
-.month-name{
-  font-family:"Cormorant Garamond",serif;font-size:29px;
-  color:var(--rose-dark);font-weight:600;text-transform:capitalize;
-}
-.year-label{font-size:13px;color:var(--gold);letter-spacing:3px}
+.month-name{font-family:"Cormorant Garamond",serif;font-size:29px;color:var(--blue-deep);font-weight:600;text-transform:capitalize}
+.year-label{font-size:13px;color:var(--blue-mid);letter-spacing:3px}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.weekday{text-align:center;font-size:10px;color:#a38b83;padding:7px 0;font-weight:700}
+.weekday{text-align:center;font-size:10px;color:#73889e;padding:7px 0;font-weight:700}
 .day{
-  position:relative;aspect-ratio:1;border:0;border-radius:50%;
-  background:transparent;color:#62565a;font-size:13px;
-  display:flex;align-items:center;justify-content:center;
+  position:relative;aspect-ratio:1;border:0;border-radius:50%;background:transparent;
+  color:var(--blue-ink);font-size:13px;display:flex;align-items:center;justify-content:center;
 }
-.day:hover{background:#f4e5e2}
-.day.today{border:1px solid var(--rose);color:var(--rose-dark);font-weight:800}
-.day.selected{background:var(--rose);color:white!important}
-.day.has-event:after{
-  content:"";position:absolute;bottom:3px;width:4px;height:4px;
-  border-radius:50%;background:var(--sage);
-}
-.day.holiday{color:#b16f70}
+.day:hover{background:var(--blue-soft)}
+.day.today{border:1px solid var(--blue-mid);color:var(--blue-deep);font-weight:800}
+.day.selected{background:var(--blue-mid);color:white!important}
+.day.has-event:after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.day.holiday{color:#35628f;font-weight:700}
 .month-note{
-  margin-top:15px;padding:10px 12px;border-top:1px solid #e8dcd0;
-  color:#9b8580;font-family:"Cormorant Garamond",serif;font-size:15px;
-  text-align:center;
+  margin-top:15px;padding:10px 12px;border-top:1px solid var(--blue-line);
+  color:#6c8299;font-family:"Cormorant Garamond",serif;font-size:15px;text-align:center;
 }
 .right-content{height:100%;display:flex;flex-direction:column}
-.right-top{text-align:center;border-bottom:1px solid #e9ddd2;padding-bottom:12px}
-.right-top .eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}
+.right-top{text-align:center;border-bottom:1px solid var(--blue-line);padding-bottom:12px}
+.right-top .eyebrow{font-size:10px;letter-spacing:3px;color:var(--blue-mid)}
 .right-top h2{
   font-family:"Cormorant Garamond",serif;font-size:30px;
-  color:var(--rose-dark);font-weight:500;margin:5px 0 0;
+  color:var(--blue-deep);font-weight:500;margin:5px 0 0;
 }
-.right-top p{font-size:11px;color:#a28e85;margin:3px 0}
+.right-top p{font-size:11px;color:#7c90a6;margin:3px 0}
 .agenda-entry.filled{
-  border-left:2px solid var(--sage);background:#edf0e944;
+  border-left:2px solid var(--blue-mid);background:#e7f0fa80;
   padding:4px 8px;border-radius:4px;
-  font-family:"Great Vibes",cursive;font-size:20px;color:var(--ink);
+  font-family:"Great Vibes",cursive;font-size:20px;color:var(--blue-ink);
 }
 
 .daily-view{display:none;flex:1;min-height:0;flex-direction:column;position:relative}
 .daily-top-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .daily-title{
-  font-family:"Cormorant Garamond",serif;color:var(--rose-dark);
+  font-family:"Cormorant Garamond",serif;color:var(--blue-deep);
   text-align:center;font-size:28px;margin:2px 0;
 }
-.daily-date{text-align:center;color:#a28c83;font-size:11px;letter-spacing:1px;margin-bottom:8px}
+.daily-date{text-align:center;color:#7c90a6;font-size:11px;letter-spacing:1px;margin-bottom:6px}
 .daily-holiday-badge{
   text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;
-  font-size:15px;color:var(--rose-dark);margin-bottom:6px;
+  font-size:15px;color:var(--blue-deep);margin-bottom:6px;
 }
+
+/* PRINTS / ANEXOS GUARDADOS NO DIA */
+.prints-strip{
+  display:none;
+  margin-bottom:8px;
+  padding:8px;
+  background:#f2f7fc;
+  border:1px solid var(--blue-line);
+  border-radius:10px;
+}
+.prints-strip.has-prints{display:block}
+.prints-strip-header{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:#5c748d;font-weight:600;margin-bottom:6px;
+}
+.prints-grid{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;
+}
+.print-thumb-card{
+  position:relative;flex:0 0 auto;width:78px;border-radius:8px;
+  border:1px solid #c7d9ec;background:#fff;padding:3px;box-shadow:0 2px 6px #2d527814;
+}
+.print-thumb-card img{
+  width:100%;height:56px;object-fit:cover;border-radius:5px;display:block;cursor:pointer;
+}
+.print-thumb-caption{
+  font-size:9px;color:#4f667d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-top:2px;text-align:center;
+}
+.print-remove-btn{
+  position:absolute;top:-5px;right:-5px;width:17px;height:17px;
+  border-radius:50%;border:0;background:var(--blue-deep);color:#fff;
+  font-size:10px;line-height:1;padding:0;
+}
+
 .daily-canvas-wrap{
-  position:relative;
-  flex:1;
-  overflow-y:auto;
-  max-height:415px;
-  padding-right:4px;
+  position:relative;flex:1;overflow-y:auto;max-height:415px;padding-right:4px;
 }
 .daily-hours{position:relative}
 .hour-row{display:grid;grid-template-columns:48px 1fr;gap:9px;min-height:36px;align-items:center}
-.hour-label{text-align:right;font-size:11px;color:#b09b90;user-select:none}
+.hour-label{text-align:right;font-size:11px;color:#7e93a8;user-select:none}
 .hour-input{
-  width:100%;border:0;border-bottom:1px solid #eadfd4;
+  width:100%;border:0;border-bottom:1px solid var(--blue-line);
   background:transparent;outline:none;padding:5px 6px;
-  color:var(--ink);font-family:"Great Vibes",cursive;font-size:21px;
+  color:var(--blue-ink);font-family:"Great Vibes",cursive;font-size:21px;
   min-height:34px;resize:none;line-height:1.15;
 }
-.hour-input:focus{background:#f8f0e9}
+.hour-input:focus{background:#edf4fb}
 .hour-input.pen-locked{pointer-events:none}
 
 #dailyInkCanvas{
-  position:absolute;
-  top:0;left:0;
-  width:100%;height:100%;
-  z-index:6;
-  pointer-events:none;
-  touch-action:none;
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  z-index:6;pointer-events:none;touch-action:none;
 }
-#dailyInkCanvas.active{
-  pointer-events:auto;
-  cursor:crosshair;
-}
+#dailyInkCanvas.active{pointer-events:auto;cursor:crosshair}
 
 .daily-actions{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 0 2px;flex-wrap:wrap}
 .action-btn{
-  border:1px solid #e4d3ca;border-radius:20px;padding:6px 12px;
-  background:#fffaf4;color:var(--rose-dark);font-size:11px;font-weight:600;
+  border:1px solid #c9dceb;border-radius:20px;padding:6px 12px;
+  background:#f5f9fd;color:var(--blue-deep);font-size:11px;font-weight:600;
 }
-.action-btn.primary{background:var(--rose);color:white;border-color:var(--rose)}
-.back-month{border:0;background:none;color:var(--rose);font-size:12px;font-weight:600;padding:0}
+.action-btn.primary{background:var(--blue-mid);color:white;border-color:var(--blue-mid)}
+.back-month{border:0;background:none;color:var(--blue-mid);font-size:12px;font-weight:600;padding:0}
 
 .category-view{display:none;flex:1;flex-direction:column}
 .category-list{overflow:auto;max-height:430px}
 .event-card{
-  padding:12px;margin:9px 0;background:#fffaf4;border:1px solid #eee1d7;
-  border-left:4px solid var(--sage);border-radius:7px;
+  padding:12px;margin:9px 0;background:#f5f9fd;border:1px solid #d5e4f2;
+  border-left:4px solid var(--blue-mid);border-radius:7px;
 }
-.event-card strong{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--rose-dark)}
-.event-card small{display:block;color:#a28c83;margin-top:4px}
-.event-card p{font-family:"Great Vibes",cursive;font-size:20px;margin:5px 0}
-.empty-state{text-align:center;color:#b09b90;font-family:"Cormorant Garamond",serif;font-size:19px;padding:45px 10px}
-.page-number{position:absolute;bottom:9px;color:#b9a99d;font-size:10px}
+.event-card strong{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--blue-deep)}
+.event-card small{display:block;color:#7c90a6;margin-top:4px}
+.event-card p{font-family:"Great Vibes",cursive;font-size:20px;margin:5px 0;color:var(--blue-ink)}
+.empty-state{text-align:center;color:#7e93a8;font-family:"Cormorant Garamond",serif;font-size:19px;padding:45px 10px}
+.page-number{position:absolute;bottom:9px;color:#8fa3b8;font-size:10px}
 .left .page-number{left:25px}.right .page-number{right:25px}
 
 .bottom-bar{
   position:fixed;bottom:0;left:0;right:0;z-index:10;
   display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,34px);
   padding:11px 12px calc(11px + env(safe-area-inset-bottom));
-  background:#f8f1e9ed;backdrop-filter:blur(12px);
-  border-top:1px solid #ddc9c1;box-shadow:0 -8px 25px #604b4510;
+  background:#eef4faee;backdrop-filter:blur(12px);
+  border-top:1px solid #c8d9ea;box-shadow:0 -8px 25px #2d527812;
 }
 .nav-item{
-  border:0;background:none;color:#9c8580;display:flex;flex-direction:column;
+  border:0;background:none;color:#6f8399;display:flex;flex-direction:column;
   align-items:center;gap:3px;font-size:10px;min-width:55px;
 }
 .nav-icon{font-size:19px;line-height:1.1}
-.nav-item.active{color:var(--rose-dark);font-weight:800}
+.nav-item.active{color:var(--blue-deep);font-weight:800}
+
+/* BOTÃO IR TAMBÉM SERVE PARA ABRIR NO DIA DE HOJE QUANDO FECHADA */
 .ir-button{
-  width:53px;height:53px;border-radius:50%;border:3px solid #f7e9dd;
-  background:var(--rose);color:white;font-family:"Cormorant Garamond",serif;
-  font-size:23px;box-shadow:0 4px 12px #82545b44;margin-top:-22px;
+  position:relative;
+  width:53px;height:53px;border-radius:50%;border:3px solid #eef5fc;
+  background:var(--blue-mid);color:white;font-family:"Cormorant Garamond",serif;
+  font-size:21px;box-shadow:0 4px 12px #2d527844;margin-top:-22px;
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  line-height:1;
+}
+.ir-sub-tag{
+  font-family:Nunito,sans-serif;font-size:8px;letter-spacing:.4px;
+  text-transform:uppercase;opacity:.92;margin-top:2px;
+}
+
+/* BOTÃO DISCRETO FORA DA AGENDA PARA ABRIR NO DIA DE HOJE */
+.today-outside-bar{
+  display:flex;justify-content:center;margin-top:12px;
+}
+.today-discreet-btn{
+  border:1px solid #bfd3e7;
+  background:#f4f8fcc8;
+  color:#48698a;
+  border-radius:16px;
+  padding:5px 13px;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.4px;
+  backdrop-filter:blur(6px);
+  transition:background .2s ease,color .2s ease;
+}
+.today-discreet-btn:hover{
+  background:#e6f0fa;
+  color:var(--blue-deep);
 }
 
 .modal-backdrop{
-  display:none;position:fixed;inset:0;background:#40323870;
+  display:none;position:fixed;inset:0;background:#24395266;
   z-index:30;align-items:center;justify-content:center;padding:18px;
 }
 .modal{
-  background:#fffaf4;border-radius:15px;padding:24px;width:min(390px,100%);
-  box-shadow:var(--shadow);border:1px solid #e5d4c9;
+  background:#f8fbfe;border-radius:15px;padding:24px;width:min(420px,100%);
+  max-height:90vh;overflow-y:auto;
+  box-shadow:0 16px 40px #24395230;border:1px solid #cfe0f2;
 }
 .modal h3{
-  font-family:"Cormorant Garamond",serif;color:var(--rose-dark);
+  font-family:"Cormorant Garamond",serif;color:var(--blue-deep);
   font-size:27px;text-align:center;margin:0 0 15px;
 }
-.modal label{display:block;font-size:11px;color:#927d76;margin:12px 0 5px}
+.modal label{display:block;font-size:11px;color:#6c8299;margin:12px 0 5px}
 .modal input,.modal select,.modal textarea{
-  width:100%;padding:11px;border:1px solid #e5d6cc;border-radius:8px;
-  background:#fffdf9;color:var(--ink);outline:none;
+  width:100%;padding:10px 11px;border:1px solid #cfe0f2;border-radius:8px;
+  background:#ffffff;color:var(--blue-ink);outline:none;
 }
-.modal textarea{min-height:75px;resize:vertical}
+.modal textarea{min-height:70px;resize:vertical}
+.alarm-presets{
+  margin-top:12px;padding:10px 12px;border-radius:10px;
+  background:#edf4fb;border:1px solid #cfe0f2;
+}
+.alarm-presets-title{font-size:11px;font-weight:700;color:var(--blue-deep);margin-bottom:6px}
+.preset-checks{display:flex;flex-direction:column;gap:6px}
+.preset-check-item{
+  display:flex;align-items:center;gap:8px;font-size:12px;color:var(--blue-ink);cursor:pointer;
+}
+.preset-check-item input[type="checkbox"]{width:auto;margin:0;accent-color:var(--blue-mid)}
+
 .modal-buttons{display:flex;gap:9px;margin-top:17px}
-.modal-buttons button{flex:1;padding:10px;border-radius:20px;border:1px solid #e3d3ca;background:white;color:var(--rose-dark)}
-.modal-buttons .save{background:var(--rose);color:white;border-color:var(--rose)}
-.close-x{float:right;border:0;background:none;color:#a68e86;font-size:20px}
+.modal-buttons button{flex:1;padding:10px;border-radius:20px;border:1px solid #c9dceb;background:white;color:var(--blue-deep)}
+.modal-buttons .save{background:var(--blue-mid);color:white;border-color:var(--blue-mid)}
+.close-x{float:right;border:0;background:none;color:#7e93a8;font-size:20px}
+
+.lightbox-img{
+  width:100%;max-height:62vh;object-fit:contain;border-radius:8px;
+  background:#edf4fb;border:1px solid #cfe0f2;
+}
+.toast-msg{
+  position:fixed;bottom:84px;left:50%;transform:translateX(-50%);
+  background:var(--blue-deep);color:#f4f9fe;padding:8px 16px;border-radius:20px;
+  font-size:12px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s ease;
+  box-shadow:0 6px 18px #00000028;
+}
+.toast-msg.show{opacity:1}
+
 .flip{animation:flip .42s ease}
 @keyframes flip{0%{transform:rotateY(0);opacity:1}45%{transform:rotateY(-8deg);opacity:.75}100%{transform:rotateY(0);opacity:1}}
 
@@ -335,7 +372,7 @@ header{text-align:center;padding:6px 0 14px}
   .nav-item{min-width:49px;font-size:9px}
   .nav-icon{font-size:18px}
   .ir-button{width:49px;height:49px}
-  .daily-canvas-wrap{max-height:385px}
+  .daily-canvas-wrap{max-height:365px}
 }
 @media(min-width:681px){
   .daily-view,.category-view{grid-column:1/3}
@@ -358,11 +395,13 @@ header{text-align:center;padding:6px 0 14px}
       <button type="button" class="pill-btn" id="btnCloseCover" onclick="closeCover()">📕 Fechar</button>
       <button type="button" class="pill-btn active" id="modeKeyboardBtn" onclick="setWriteMode('keyboard')">⌨️ Teclado</button>
       <button type="button" class="pill-btn" id="modePenBtn" onclick="setWriteMode('pen')">✒️ Caneta</button>
+      <button type="button" class="pill-btn" onclick="triggerPrintUpload()">🖼️ Guardar print</button>
+      <input type="file" id="printFileInput" accept="image/*" style="display:none" onchange="handlePrintFile(event)">
     </div>
     <div class="tool-row" id="penPalette" style="display:none">
-      <button type="button" class="ink-swatch active" data-ink="#51464a" style="background:#51464a" title="Tinta escura"></button>
+      <button type="button" class="ink-swatch active" data-ink="#243952" style="background:#243952" title="Azul-tinta"></button>
+      <button type="button" class="ink-swatch" data-ink="#2d5278" style="background:#2d5278" title="Azul-marinho"></button>
       <button type="button" class="ink-swatch" data-ink="#81515d" style="background:#81515d" title="Rosa-vinho"></button>
-      <button type="button" class="ink-swatch" data-ink="#1e3f73" style="background:#1e3f73" title="Azul-caneta"></button>
       <button type="button" class="pill-btn" id="eraserBtn" onclick="toggleEraser()">🧽 Borracha</button>
       <button type="button" class="pill-btn" onclick="clearPageInk()">🗑️ Limpar</button>
     </div>
@@ -375,12 +414,12 @@ header{text-align:center;padding:6px 0 14px}
         <div class="cover-script">Agenda da Raquel</div>
         <div class="cover-year">2027</div>
         <div class="cover-sub">365 páginas · 12 meses, 1000 possibilidades</div>
-        <div class="cover-cta">Toca para abrir no dia de hoje</div>
+        <div class="cover-cta">Toca na capa para abrir</div>
       </div>
       <div class="cover-ribbon"></div>
     </div>
 
-    <!-- LIVRO ABERTO -->
+    <!-- LIVRO ABERTO (DIÁRIO EM AZUL) -->
     <div class="book" id="book">
       <section class="page left">
         <div class="page-heading">Os meus dias</div>
@@ -416,11 +455,19 @@ header{text-align:center;padding:6px 0 14px}
         <div class="daily-view" id="dailyView">
           <div class="daily-top-bar">
             <button type="button" class="back-month" onclick="showMonth()">← Ver mês</button>
-            <span style="font-size:11px;color:#a28e85" id="dayProgressLabel">Página 1 de 365</span>
+            <span style="font-size:11px;color:#7c90a6" id="dayProgressLabel">Página 1 de 365</span>
           </div>
           <div class="daily-title" id="dailyTitle">Dia 1</div>
           <div class="daily-date" id="dailyDate"></div>
           <div class="daily-holiday-badge" id="dailyHoliday" style="display:none"></div>
+
+          <div class="prints-strip" id="printsStrip">
+            <div class="prints-strip-header">
+              <span id="printsCountLabel">Prints guardados</span>
+              <button type="button" class="back-month" style="font-size:11px" onclick="triggerPrintUpload()">+ Adicionar</button>
+            </div>
+            <div class="prints-grid" id="printsGrid"></div>
+          </div>
 
           <div class="daily-canvas-wrap" id="dailyCanvasWrap">
             <div class="daily-hours" id="dailyHours">
@@ -430,7 +477,7 @@ header{text-align:center;padding:6px 0 14px}
 
           <div class="daily-actions">
             <button type="button" class="action-btn" onclick="stepDay(-1)">‹ Ontem</button>
-            <button type="button" class="action-btn primary" onclick="openEventModal()">+ Compromisso</button>
+            <button type="button" class="action-btn primary" onclick="openEventModal()">+ Compromisso / Alarme</button>
             <button type="button" class="action-btn" onclick="stepDay(1)">Amanhã ›</button>
           </div>
         </div>
@@ -446,6 +493,13 @@ header{text-align:center;padding:6px 0 14px}
         <div class="page-number">✧ <span id="rightPageNo">02</span> ✧</div>
       </section>
     </div>
+
+    <!-- BOTÃO DISCRETO FORA DA AGENDA PARA ABRIR NO DIA DE HOJE -->
+    <div class="today-outside-bar" id="todayOutsideBar">
+      <button type="button" class="today-discreet-btn" onclick="openAgendaAtToday()">
+        · abrir no dia de hoje ·
+      </button>
+    </div>
   </main>
 </div>
 
@@ -456,7 +510,10 @@ header{text-align:center;padding:6px 0 14px}
   <button type="button" class="nav-item" onclick="showCategory('Consultas',this)">
     <span class="nav-icon">✿</span><span>Consultas</span>
   </button>
-  <button type="button" class="ir-button" onclick="openGoModal()">IR</button>
+  <button type="button" class="ir-button" id="irMainBtn" onclick="handleIrButton()">
+    <span>IR</span>
+    <span class="ir-sub-tag" id="irSubTag">hoje</span>
+  </button>
   <button type="button" class="nav-item" onclick="showCategory('Jantares',this)">
     <span class="nav-icon">♧</span><span>Jantares</span>
   </button>
@@ -468,14 +525,17 @@ header{text-align:center;padding:6px 0 14px}
 <div class="modal-backdrop" id="goModal">
   <div class="modal">
     <button type="button" class="close-x" onclick="closeModal('goModal')">×</button>
-    <h3>Para onde vamos?</h3>
-    <label>Ir diretamente para uma data</label>
+    <h3>Ir para data ou marcação</h3>
+    <p style="font-size:12px;color:#5c748d;margin:-6px 0 10px;text-align:center">
+      A agenda abre no dia em que estamos. Escolhe outra data se quiseres navegar ou fazer marcações noutro dia.
+    </p>
+    <label>Escolher outra data (navegar ou marcar)</label>
     <input type="date" id="goDate" min="2027-01-01" max="2027-12-31">
     <label>Ou escolher um mês</label>
     <select id="goMonth"></select>
     <div class="modal-buttons">
-      <button type="button" onclick="closeModal('goModal')">Cancelar</button>
-      <button type="button" class="save" onclick="goToPlace()">Vamos!</button>
+      <button type="button" onclick="openAgendaAtToday()">Dia de hoje</button>
+      <button type="button" class="save" onclick="goToPlaceAndOptionModal()">Ir e marcar</button>
     </div>
   </div>
 </div>
@@ -486,7 +546,7 @@ header{text-align:center;padding:6px 0 14px}
     <h3>Novo momento</h3>
     <label>O que vamos fazer?</label>
     <input id="eventTitle" placeholder="Escreve aqui...">
-    <label>Data</label>
+    <label>Data do compromisso</label>
     <input type="date" id="eventDate" min="2027-01-01" max="2027-12-31">
     <label>Hora</label>
     <input type="time" id="eventTime" value="09:00">
@@ -495,8 +555,748 @@ header{text-align:center;padding:6px 0 14px}
       <option>Reuniões</option><option>Consultas</option>
       <option>Jantares</option><option>Outros</option>
     </select>
+
+    <div class="alarm-presets">
+      <div class="alarm-presets-title">⏰ Colar alarmes / lembretes automaticamente:</div>
+      <div class="preset-checks">
+        <label class="preset-check-item">
+          <input type="checkbox" id="preset48h">
+          <span><strong>48h antes</strong> (2 dias antes, mesma hora)</span>
+        </label>
+        <label class="preset-check-item">
+          <input type="checkbox" id="preset24h">
+          <span><strong>24:00</strong> (véspera às 24:00 / meia-noite)</span>
+        </label>
+        <label class="preset-check-item">
+          <input type="checkbox" id="presetSameDay" checked>
+          <span><strong>No próprio dia</strong> (à hora marcada)</span>
+        </label>
+      </div>
+    </div>
+
     <label>Notas (opcional)</label>
     <textarea id="eventNotes" placeholder="Mais algum pormenor..."></textarea>
     <div class="modal-buttons">
       <button type="button" onclick="closeModal('eventModal')">Cancelar</button>
-      <button type="butt
+      <button type="button" class="save" onclick="saveEvent()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="printModal">
+  <div class="modal">
+    <button type="button" class="close-x" onclick="closeModal('printModal')">×</button>
+    <h3>Print guardado</h3>
+    <img id="printModalImg" class="lightbox-img" alt="Print">
+    <p id="printModalCaption" style="font-size:12px;color:#5c748d;margin:10px 0 0;text-align:center"></p>
+    <div class="modal-buttons">
+      <button type="button" onclick="closeModal('printModal')">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-msg" id="toastMsg"></div>
+
+<script>
+const YEAR = 2027;
+const MONTHS = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const WEEK = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const HOLIDAYS = {
+  '2027-01-01':'Ano Novo',
+  '2027-03-26':'Sexta-feira Santa',
+  '2027-03-28':'Domingo de Páscoa',
+  '2027-04-25':'Dia da Liberdade',
+  '2027-05-01':'Dia do Trabalhador',
+  '2027-06-03':'Corpo de Deus',
+  '2027-06-10':'Dia de Portugal',
+  '2027-08-15':'Assunção de Nossa Senhora',
+  '2027-10-05':'Implantação da República',
+  '2027-11-01':'Dia de Todos os Santos',
+  '2027-12-01':'Restauração da Independência',
+  '2027-12-08':'Imaculada Conceição',
+  '2027-12-25':'Natal'
+};
+
+const DAYS_2027 = [];
+for (let i = 0; i < 365; i++) {
+  const d = new Date(YEAR, 0, 1 + i);
+  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  DAYS_2027.push({ index: i, key, date: d });
+}
+
+let current = new Date(YEAR, 0, 1);
+let selectedDate = '2027-01-01';
+let data = JSON.parse(localStorage.getItem('agendaRaquelData') || '{"events":[],"notes":{},"ink":{},"prints":{}}');
+if (!data.notes) data.notes = {};
+if (!data.events) data.events = [];
+if (!data.ink) data.ink = {};
+if (!data.prints) data.prints = {};
+let currentCategory = '';
+let activeView = 'day';
+let isAgendaOpen = false;
+let writeMode = 'keyboard';
+let penColor = '#243952';
+let isErasing = false;
+let isDrawing = false;
+
+const coverOverlay = document.getElementById('coverOverlay');
+const bookEl = document.getElementById('book');
+const writingBar = document.getElementById('writingBar');
+const todayOutsideBar = document.getElementById('todayOutsideBar');
+const irSubTag = document.getElementById('irSubTag');
+const inkCanvas = document.getElementById('dailyInkCanvas');
+const inkCtx = inkCanvas.getContext('2d');
+
+function pad(n) { return String(n).padStart(2, '0'); }
+function dateKey(y, m, d) { return `${y}-${pad(m + 1)}-${pad(d)}`; }
+function saveData() {
+  try {
+    localStorage.setItem('agendaRaquelData', JSON.stringify(data));
+    return true;
+  } catch (err) {
+    showToast('Espaço local cheio: guarda prints mais leves.');
+    return false;
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toastMsg');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function niceDate(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('pt-PT', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  });
+}
+
+function getTodayKeyIn2027() {
+  const now = new Date();
+  const safeDay = Math.min(now.getDate(), new Date(YEAR, now.getMonth() + 1, 0).getDate());
+  return dateKey(YEAR, now.getMonth(), safeDay);
+}
+
+function getDayIndex(key) {
+  const idx = DAYS_2027.findIndex(item => item.key === key);
+  return idx >= 0 ? idx : 0;
+}
+
+function eventsOn(key) { return data.events.filter(e => e.date === key); }
+function printsOn(key) { return Array.isArray(data.prints[key]) ? data.prints[key] : []; }
+function monthHasEvents(y, m, d) {
+  const k = dateKey(y, m, d);
+  return eventsOn(k).length > 0 || printsOn(k).length > 0;
+}
+
+function syncChromeState() {
+  todayOutsideBar.style.display = isAgendaOpen ? 'none' : 'flex';
+  irSubTag.textContent = isAgendaOpen ? 'hoje/data' : 'hoje';
+}
+
+function openAgendaAtToday() {
+  const todayKey = getTodayKeyIn2027();
+  isAgendaOpen = true;
+  coverOverlay.classList.add('opened');
+  bookEl.classList.add('open');
+  writingBar.classList.add('visible');
+  syncChromeState();
+  openDay(todayKey, true);
+}
+
+function closeCover() {
+  isAgendaOpen = false;
+  coverOverlay.classList.remove('opened');
+  bookEl.classList.remove('open');
+  writingBar.classList.remove('visible');
+  syncChromeState();
+}
+
+function handleIrButton() {
+  if (!isAgendaOpen) {
+    openAgendaAtToday();
+  } else {
+    const todayKey = getTodayKeyIn2027();
+    openDay(todayKey, true);
+  }
+  openGoModal(true);
+}
+
+function changeMonth(amount) {
+  current = new Date(current.getFullYear(), current.getMonth() + amount, 1);
+  selectedDate = dateKey(current.getFullYear(), current.getMonth(), 1);
+  renderMonth();
+}
+
+function renderMonth() {
+  const y = current.getFullYear(), m = current.getMonth();
+  document.getElementById('monthNameLeft').textContent = MONTHS[m];
+  document.getElementById('monthNameRight').textContent = MONTHS[m];
+  document.getElementById('yearLeft').textContent = y;
+  document.getElementById('yearRight').textContent = y;
+  document.getElementById('leftPageNo').textContent = String(m * 2 + 1).padStart(2, '0');
+  document.getElementById('rightPageNo').textContent = String(m * 2 + 2).padStart(2, '0');
+
+  ['calendarLeft', 'calendarRight'].forEach(id => {
+    const el = document.getElementById(id);
+    el.innerHTML = '';
+    WEEK.forEach(w => {
+      const a = document.createElement('div');
+      a.className = 'weekday';
+      a.textContent = w;
+      el.appendChild(a);
+    });
+    const first = new Date(y, m, 1), offset = (first.getDay() + 6) % 7;
+    const days = new Date(y, m + 1, 0).getDate();
+    for (let i = 0; i < offset; i++) el.appendChild(document.createElement('div'));
+    for (let d = 1; d <= days; d++) {
+      const key = dateKey(y, m, d), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day';
+      if (key === selectedDate) b.classList.add('selected');
+      if (key === getTodayKeyIn2027()) b.classList.add('today');
+      if (HOLIDAYS[key]) b.classList.add('holiday');
+      if (monthHasEvents(y, m, d)) b.classList.add('has-event');
+      b.textContent = d;
+      b.title = HOLIDAYS[key] || 'Abrir página do dia';
+      b.onclick = () => openDay(key, true);
+      el.appendChild(b);
+    }
+  });
+
+  const holidayNames = Object.entries(HOLIDAYS)
+    .filter(([k]) => k.startsWith(`${y}-${pad(m + 1)}`))
+    .map(([k, v]) => `${Number(k.slice(-2))} · ${v}`);
+  document.getElementById('holidayNote').textContent =
+    holidayNames.length ? holidayNames.join('  |  ') : 'Cada dia merece uma memória bonita.';
+  document.getElementById('rightHolidayNote').textContent =
+    holidayNames.length ? holidayNames.join('  ·  ') : 'Um mês, novas histórias.';
+}
+
+function stepDay(delta) {
+  const nextIdx = getDayIndex(selectedDate) + delta;
+  if (nextIdx >= 0 && nextIdx < DAYS_2027.length) {
+    openDay(DAYS_2027[nextIdx].key, true);
+  }
+}
+
+function renderPrintsStrip(key) {
+  const list = printsOn(key);
+  const strip = document.getElementById('printsStrip');
+  const grid = document.getElementById('printsGrid');
+  const label = document.getElementById('printsCountLabel');
+  grid.innerHTML = '';
+
+  if (!list.length) {
+    strip.classList.remove('has-prints');
+    return;
+  }
+
+  strip.classList.add('has-prints');
+  label.textContent = `Prints guardados (${list.length})`;
+
+  list.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'print-thumb-card';
+
+    const img = document.createElement('img');
+    img.src = p.dataUrl;
+    img.alt = p.name || 'Print';
+    img.onclick = () => openPrintLightbox(p);
+
+    const cap = document.createElement('div');
+    cap.className = 'print-thumb-caption';
+    cap.textContent = p.name || `Print ${i + 1}`;
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'print-remove-btn';
+    delBtn.textContent = '×';
+    delBtn.title = 'Remover print';
+    delBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      removePrint(key, i);
+    };
+
+    card.append(img, cap, delBtn);
+    grid.appendChild(card);
+  });
+}
+
+function openPrintLightbox(p) {
+  document.getElementById('printModalImg').src = p.dataUrl;
+  document.getElementById('printModalCaption').textContent = p.name || 'Print guardado';
+  document.getElementById('printModal').style.display = 'flex';
+}
+
+function removePrint(key, idx) {
+  if (!Array.isArray(data.prints[key])) return;
+  data.prints[key].splice(idx, 1);
+  if (!data.prints[key].length) delete data.prints[key];
+  saveData();
+  renderPrintsStrip(key);
+  showToast('Print removido');
+}
+
+function triggerPrintUpload() {
+  if (!isAgendaOpen) openAgendaAtToday();
+  document.getElementById('printFileInput').click();
+}
+
+function handlePrintFile(event) {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const maxDim = 1100;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) {
+          h = Math.round((h * maxDim) / w);
+          w = maxDim;
+        } else {
+          w = Math.round((w * maxDim) / h);
+          h = maxDim;
+        }
+      }
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const g = c.getContext('2d');
+      g.drawImage(img, 0, 0, w, h);
+      const compressed = c.toDataURL('image/jpeg', 0.82);
+
+      if (!Array.isArray(data.prints[selectedDate])) data.prints[selectedDate] = [];
+      data.prints[selectedDate].push({
+        id: Date.now(),
+        name: file.name || 'Print',
+        dataUrl: compressed
+      });
+
+      if (saveData()) {
+        if (activeView !== 'day') openDay(selectedDate, false);
+        else renderPrintsStrip(selectedDate);
+        showToast('Print guardado no dia');
+      }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openDay(key, animate = false) {
+  if (!isAgendaOpen) {
+    openAgendaAtToday();
+    return;
+  }
+  selectedDate = key;
+  const [y, m, d] = key.split('-').map(Number);
+  const idx = getDayIndex(key);
+  current = new Date(y, m - 1, 1);
+  activeView = 'day';
+
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('monthView').style.display = 'none';
+  document.getElementById('dailyView').style.display = 'flex';
+  document.getElementById('categoryView').style.display = 'none';
+
+  if (animate) {
+    bookEl.classList.remove('flip');
+    void bookEl.offsetWidth;
+    bookEl.classList.add('flip');
+  }
+
+  document.getElementById('dailyTitle').textContent = `Dia ${d}`;
+  document.getElementById('dailyDate').textContent = niceDate(key);
+  document.getElementById('dayProgressLabel').textContent = `Página ${idx + 1} de 365`;
+
+  const holidayEl = document.getElementById('dailyHoliday');
+  if (HOLIDAYS[key]) {
+    holidayEl.textContent = `✦ ${HOLIDAYS[key]} ✦`;
+    holidayEl.style.display = 'block';
+  } else {
+    holidayEl.style.display = 'none';
+  }
+
+  renderPrintsStrip(key);
+
+  const hoursContainer = document.getElementById('dailyHours');
+  [...hoursContainer.querySelectorAll('.hour-row')].forEach(n => n.remove());
+
+  for (let h = 0; h < 24; h++) {
+    const row = document.createElement('div');
+    row.className = 'hour-row';
+    const label = document.createElement('div');
+    label.className = 'hour-label';
+    label.textContent = pad(h) + ':00';
+
+    const input = document.createElement('textarea');
+    input.className = 'hour-input';
+    if (writeMode === 'pen') input.classList.add('pen-locked');
+    input.rows = 1;
+    input.placeholder = 'Escreve aqui...';
+    input.value = data.notes[key + '-' + pad(h)] || '';
+    input.oninput = () => {
+      data.notes[key + '-' + pad(h)] = input.value;
+      saveData();
+    };
+    row.append(label, input);
+    hoursContainer.appendChild(row);
+  }
+
+  const ev = eventsOn(key);
+  ev.forEach(e => {
+    const row = document.createElement('div');
+    row.className = 'hour-row';
+    const label = document.createElement('div');
+    label.className = 'hour-label';
+    label.textContent = e.time;
+    const entry = document.createElement('div');
+    entry.className = 'agenda-entry filled';
+    const tag = e.alarmTag ? ` [${e.alarmTag}]` : '';
+    entry.textContent = e.title + tag + ' · ' + e.category;
+    entry.title = e.notes || e.title;
+    row.append(label, entry);
+    const target = [...hoursContainer.querySelectorAll('.hour-row')]
+      .find(r => r.firstChild.textContent === e.time);
+    if (target) target.after(row);
+    else hoursContainer.appendChild(row);
+  });
+
+  renderMonth();
+  requestAnimationFrame(() => setupAndLoadInk(key));
+}
+
+function showMonth() {
+  if (!isAgendaOpen) openAgendaAtToday();
+  activeView = 'month';
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('monthView').style.display = 'flex';
+  document.getElementById('dailyView').style.display = 'none';
+  document.getElementById('categoryView').style.display = 'none';
+  renderMonth();
+}
+
+function showCategory(category, button) {
+  if (!isAgendaOpen) openAgendaAtToday();
+  currentCategory = category;
+  activeView = 'category';
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  if (button) button.classList.add('active');
+  document.getElementById('monthView').style.display = 'none';
+  document.getElementById('dailyView').style.display = 'none';
+  document.getElementById('categoryView').style.display = 'flex';
+  document.getElementById('categoryTitle').textContent = category;
+
+  const list = document.getElementById('categoryList');
+  list.innerHTML = '';
+  const items = data.events
+    .filter(e => e.category === category)
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+  if (!items.length) {
+    list.innerHTML = `<div class="empty-state">Ainda não há momentos em ${category}.<br>Clica num dia para criar o primeiro!</div>`;
+    return;
+  }
+
+  items.forEach(e => {
+    const card = document.createElement('div');
+    card.className = 'event-card';
+    card.innerHTML = `
+      <strong>${escapeHtml(e.title)}</strong>
+      <small>${niceDate(e.date)} · ${e.time}${e.alarmTag ? ' · ' + escapeHtml(e.alarmTag) : ''}</small>
+      ${e.notes ? `<p>${escapeHtml(e.notes)}</p>` : ''}
+    `;
+    card.onclick = () => openDay(e.date, true);
+    list.appendChild(card);
+  });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function setWriteMode(mode) {
+  writeMode = mode;
+  document.getElementById('modeKeyboardBtn').classList.toggle('active', mode === 'keyboard');
+  document.getElementById('modePenBtn').classList.toggle('active', mode === 'pen');
+  document.getElementById('penPalette').style.display = mode === 'pen' ? 'flex' : 'none';
+
+  inkCanvas.classList.toggle('active', mode === 'pen');
+  document.querySelectorAll('.hour-input').forEach(inp => {
+    inp.classList.toggle('pen-locked', mode === 'pen');
+  });
+
+  if (mode === 'pen' && activeView === 'day') {
+    setupAndLoadInk(selectedDate);
+  }
+}
+
+document.querySelectorAll('.ink-swatch').forEach(btn => {
+  btn.addEventListener('click', () => {
+    isErasing = false;
+    document.getElementById('eraserBtn').classList.remove('active');
+    document.querySelectorAll('.ink-swatch').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    penColor = btn.dataset.ink;
+  });
+});
+
+function toggleEraser() {
+  isErasing = !isErasing;
+  document.getElementById('eraserBtn').classList.toggle('active', isErasing);
+}
+
+function setupAndLoadInk(key) {
+  const hoursContainer = document.getElementById('dailyHours');
+  const rect = hoursContainer.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
+  const dpr = window.devicePixelRatio || 1;
+  inkCanvas.width = rect.width * dpr;
+  inkCanvas.height = rect.height * dpr;
+  inkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  inkCtx.lineCap = 'round';
+  inkCtx.lineJoin = 'round';
+  inkCtx.clearRect(0, 0, rect.width, rect.height);
+
+  const savedInk = data.ink[key];
+  if (savedInk) {
+    const img = new Image();
+    img.onload = () => {
+      inkCtx.globalCompositeOperation = 'source-over';
+      inkCtx.drawImage(img, 0, 0, rect.width, rect.height);
+    };
+    img.src = savedInk;
+  }
+}
+
+function savePageInk() {
+  data.ink[selectedDate] = inkCanvas.toDataURL('image/png');
+  saveData();
+}
+
+function clearPageInk() {
+  const rect = inkCanvas.getBoundingClientRect();
+  inkCtx.clearRect(0, 0, rect.width, rect.height);
+  delete data.ink[selectedDate];
+  saveData();
+}
+
+function getCanvasPoint(e) {
+  const rect = inkCanvas.getBoundingClientRect();
+  return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+}
+
+inkCanvas.addEventListener('pointerdown', (e) => {
+  if (writeMode !== 'pen') return;
+  isDrawing = true;
+  inkCanvas.setPointerCapture(e.pointerId);
+  const pt = getCanvasPoint(e);
+  inkCtx.beginPath();
+  inkCtx.moveTo(pt.x, pt.y);
+});
+
+inkCanvas.addEventListener('pointermove', (e) => {
+  if (!isDrawing || writeMode !== 'pen') return;
+  const pt = getCanvasPoint(e);
+  if (isErasing) {
+    inkCtx.globalCompositeOperation = 'destination-out';
+    inkCtx.lineWidth = 18;
+  } else {
+    inkCtx.globalCompositeOperation = 'source-over';
+    inkCtx.strokeStyle = penColor;
+    const pressure = e.pressure && e.pressure > 0 ? e.pressure : 0.5;
+    inkCtx.lineWidth = 1.4 + pressure * 1.4;
+  }
+  inkCtx.lineTo(pt.x, pt.y);
+  inkCtx.stroke();
+});
+
+function finishStroke() {
+  if (!isDrawing) return;
+  isDrawing = false;
+  inkCtx.globalCompositeOperation = 'source-over';
+  savePageInk();
+}
+
+inkCanvas.addEventListener('pointerup', finishStroke);
+inkCanvas.addEventListener('pointercancel', finishStroke);
+
+let swipeStartX = 0;
+document.getElementById('dailyCanvasWrap').addEventListener('touchstart', (e) => {
+  if (writeMode === 'pen') return;
+  swipeStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+document.getElementById('dailyCanvasWrap').addEventListener('touchend', (e) => {
+  if (writeMode === 'pen') return;
+  const diff = e.changedTouches[0].screenX - swipeStartX;
+  if (diff < -75) stepDay(1);
+  else if (diff > 75) stepDay(-1);
+}, { passive: true });
+
+function openGoModal(defaultToday = false) {
+  if (!isAgendaOpen) {
+    isAgendaOpen = true;
+    coverOverlay.classList.add('opened');
+    bookEl.classList.add('open');
+    writingBar.classList.add('visible');
+    syncChromeState();
+    openDay(getTodayKeyIn2027(), true);
+  }
+  const todayKey = getTodayKeyIn2027();
+  const baseDate = defaultToday ? todayKey : (selectedDate || todayKey);
+  const [y, m] = baseDate.split('-').map(Number);
+
+  const sel = document.getElementById('goMonth');
+  sel.innerHTML = '';
+  MONTHS.forEach((monthLabel, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = monthLabel[0].toUpperCase() + monthLabel.slice(1) + ' ' + YEAR;
+    if (i === (m - 1)) opt.selected = true;
+    sel.appendChild(opt);
+  });
+  document.getElementById('goDate').value = baseDate;
+  document.getElementById('goModal').style.display = 'flex';
+}
+
+function goToPlaceAndOptionModal() {
+  const chosenDate = document.getElementById('goDate').value;
+  closeModal('goModal');
+  if (chosenDate && chosenDate.startsWith(YEAR + '-')) {
+    openDay(chosenDate, true);
+    openEventModal();
+  } else {
+    const m = Number(document.getElementById('goMonth').value);
+    current = new Date(YEAR, m, 1);
+    selectedDate = dateKey(YEAR, m, 1);
+    showMonth();
+    openEventModal();
+  }
+}
+
+function goToPlace() {
+  const chosenDate = document.getElementById('goDate').value;
+  closeModal('goModal');
+  if (chosenDate && chosenDate.startsWith(YEAR + '-')) {
+    openDay(chosenDate, true);
+  } else {
+    const m = Number(document.getElementById('goMonth').value);
+    current = new Date(YEAR, m, 1);
+    selectedDate = dateKey(YEAR, m, 1);
+    showMonth();
+  }
+}
+
+function openEventModal() {
+  if (!isAgendaOpen) openAgendaAtToday();
+  document.getElementById('eventTitle').value = '';
+  document.getElementById('eventDate').value = selectedDate;
+  document.getElementById('eventNotes').value = '';
+  document.getElementById('preset48h').checked = false;
+  document.getElementById('preset24h').checked = false;
+  document.getElementById('presetSameDay').checked = true;
+  if (currentCategory) document.getElementById('eventCategory').value = currentCategory;
+  document.getElementById('eventModal').style.display = 'flex';
+  setTimeout(() => document.getElementById('eventTitle').focus(), 50);
+}
+
+function shiftDateKey(key, deltaDays) {
+  const [y, m, d] = key.split('-').map(Number);
+  const dt = new Date(y, m - 1, d + deltaDays);
+  return dateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+}
+
+function saveEvent() {
+  const title = document.getElementById('eventTitle').value.trim();
+  const targetDate = document.getElementById('eventDate').value || selectedDate;
+  const time = document.getElementById('eventTime').value || '09:00';
+  const category = document.getElementById('eventCategory').value;
+  const notes = document.getElementById('eventNotes').value.trim();
+  if (!title) return;
+
+  const use48h = document.getElementById('preset48h').checked;
+  const use24h = document.getElementById('preset24h').checked;
+  const useSame = document.getElementById('presetSameDay').checked;
+
+  const entriesToCreate = [];
+
+  if (use48h) {
+    const d48 = shiftDateKey(targetDate, -2);
+    if (d48.startsWith(YEAR + '-')) {
+      entriesToCreate.push({
+        id: Date.now() + Math.random(),
+        title: `⏰ ${title}`,
+        date: d48,
+        time,
+        category,
+        alarmTag: '48h antes',
+        notes: notes || `Alarme 48h antes de ${niceDate(targetDate)} às ${time}`
+      });
+    }
+  }
+
+  if (use24h) {
+    const dPrev = shiftDateKey(targetDate, -1);
+    if (dPrev.startsWith(YEAR + '-')) {
+      entriesToCreate.push({
+        id: Date.now() + Math.random(),
+        title: `⏰ ${title}`,
+        date: dPrev,
+        time: '24:00',
+        category,
+        alarmTag: '24:00',
+        notes: notes || `Alarme 24:00 véspera de ${niceDate(targetDate)} (${time})`
+      });
+    }
+  }
+
+  if (useSame || (!use48h && !use24h)) {
+    entriesToCreate.push({
+      id: Date.now() + Math.random(),
+      title,
+      date: targetDate,
+      time,
+      category,
+      alarmTag: (use48h || use24h) ? 'Próprio dia' : '',
+      notes
+    });
+  }
+
+  data.events.push(...entriesToCreate);
+  saveData();
+  closeModal('eventModal');
+
+  if (activeView === 'day') openDay(selectedDate, false);
+  else if (activeView === 'category') showCategory(currentCategory);
+  else renderMonth();
+
+  showToast(
+    entriesToCreate.length > 1
+      ? `${entriesToCreate.length} alarmes/registos colados`
+      : 'Guardado na agenda'
+  );
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+syncChromeState();
+renderMonth();
+</script>
+</body>
+</html>
