@@ -262,7 +262,7 @@ header{text-align:center;padding:6px 0 14px}
 .action-btn.primary{background:var(--rose);color:white;border-color:var(--rose)}
 .back-month{border:0;background:none;color:var(--rose);font-size:12px;font-weight:600;padding:0}
 
-.category-view{display:none;flex:1}
+.category-view{display:none;flex:1;flex-direction:column}
 .category-list{overflow:auto;max-height:430px}
 .event-card{
   padding:12px;margin:9px 0;background:#fffaf4;border:1px solid #eee1d7;
@@ -355,16 +355,16 @@ header{text-align:center;padding:6px 0 14px}
 
   <div class="writing-bar" id="writingBar">
     <div class="tool-row">
-      <button class="pill-btn" id="btnCloseCover" onclick="closeCover()">📕 Fechar</button>
-      <button class="pill-btn active" id="modeKeyboardBtn" onclick="setWriteMode('keyboard')">⌨️ Teclado</button>
-      <button class="pill-btn" id="modePenBtn" onclick="setWriteMode('pen')">✒️ Caneta</button>
+      <button type="button" class="pill-btn" id="btnCloseCover" onclick="closeCover()">📕 Fechar</button>
+      <button type="button" class="pill-btn active" id="modeKeyboardBtn" onclick="setWriteMode('keyboard')">⌨️ Teclado</button>
+      <button type="button" class="pill-btn" id="modePenBtn" onclick="setWriteMode('pen')">✒️ Caneta</button>
     </div>
     <div class="tool-row" id="penPalette" style="display:none">
-      <button class="ink-swatch active" data-ink="#51464a" style="background:#51464a" title="Tinta escura"></button>
-      <button class="ink-swatch" data-ink="#81515d" style="background:#81515d" title="Rosa-vinho"></button>
-      <button class="ink-swatch" data-ink="#1e3f73" style="background:#1e3f73" title="Azul-caneta"></button>
-      <button class="pill-btn" id="eraserBtn" onclick="toggleEraser()">🧽 Borracha</button>
-      <button class="pill-btn" onclick="clearPageInk()">🗑️ Limpar</button>
+      <button type="button" class="ink-swatch active" data-ink="#51464a" style="background:#51464a" title="Tinta escura"></button>
+      <button type="button" class="ink-swatch" data-ink="#81515d" style="background:#81515d" title="Rosa-vinho"></button>
+      <button type="button" class="ink-swatch" data-ink="#1e3f73" style="background:#1e3f73" title="Azul-caneta"></button>
+      <button type="button" class="pill-btn" id="eraserBtn" onclick="toggleEraser()">🧽 Borracha</button>
+      <button type="button" class="pill-btn" onclick="clearPageInk()">🗑️ Limpar</button>
     </div>
   </div>
 
@@ -386,12 +386,12 @@ header{text-align:center;padding:6px 0 14px}
         <div class="page-heading">Os meus dias</div>
         <div class="page-sub">UM ANO CHEIO DE POSSIBILIDADES</div>
         <div class="month-nav">
-          <button onclick="changeMonth(-1)" aria-label="Mês anterior">‹</button>
+          <button type="button" onclick="changeMonth(-1)" aria-label="Mês anterior">‹</button>
           <div style="text-align:center">
             <div class="month-name" id="monthNameLeft"></div>
             <div class="year-label" id="yearLeft"></div>
           </div>
-          <button onclick="changeMonth(1)" aria-label="Mês seguinte">›</button>
+          <button type="button" onclick="changeMonth(1)" aria-label="Mês seguinte">›</button>
         </div>
         <div class="calendar" id="calendarLeft"></div>
         <div class="month-note" id="holidayNote">Cada dia merece uma memória bonita.</div>
@@ -408,15 +408,15 @@ header{text-align:center;padding:6px 0 14px}
           <div class="calendar" id="calendarRight"></div>
           <div class="month-note" id="rightHolidayNote">Um mês, novas histórias.</div>
           <div style="display:flex;justify-content:space-between;margin-top:auto;padding-top:15px">
-            <button class="action-btn" onclick="changeMonth(-1)">‹ Anterior</button>
-            <button class="action-btn" onclick="changeMonth(1)">Seguinte ›</button>
+            <button type="button" class="action-btn" onclick="changeMonth(-1)">‹ Anterior</button>
+            <button type="button" class="action-btn" onclick="changeMonth(1)">Seguinte ›</button>
           </div>
         </div>
 
         <div class="daily-view" id="dailyView">
           <div class="daily-top-bar">
-            <button class="back-month" onclick="showMonth()">← Ver mês</button>
-            <span style="font-size:11px;color:#a28e85" id="dayProgressLabel">Dia 1 de 365</span>
+            <button type="button" class="back-month" onclick="showMonth()">← Ver mês</button>
+            <span style="font-size:11px;color:#a28e85" id="dayProgressLabel">Página 1 de 365</span>
           </div>
           <div class="daily-title" id="dailyTitle">Dia 1</div>
           <div class="daily-date" id="dailyDate"></div>
@@ -429,9 +429,9 @@ header{text-align:center;padding:6px 0 14px}
           </div>
 
           <div class="daily-actions">
-            <button class="action-btn" onclick="stepDay(-1)">‹ Ontem</button>
-            <button class="action-btn primary" onclick="openEventModal()">+ Compromisso</button>
-            <button class="action-btn" onclick="stepDay(1)">Amanhã ›</button>
+            <button type="button" class="action-btn" onclick="stepDay(-1)">‹ Ontem</button>
+            <button type="button" class="action-btn primary" onclick="openEventModal()">+ Compromisso</button>
+            <button type="button" class="action-btn" onclick="stepDay(1)">Amanhã ›</button>
           </div>
         </div>
 
@@ -450,39 +450,39 @@ header{text-align:center;padding:6px 0 14px}
 </div>
 
 <nav class="bottom-bar">
-  <button class="nav-item" onclick="showCategory('Reuniões',this)">
+  <button type="button" class="nav-item" onclick="showCategory('Reuniões',this)">
     <span class="nav-icon">♡</span><span>Reuniões</span>
   </button>
-  <button class="nav-item" onclick="showCategory('Consultas',this)">
+  <button type="button" class="nav-item" onclick="showCategory('Consultas',this)">
     <span class="nav-icon">✿</span><span>Consultas</span>
   </button>
-  <button class="ir-button" onclick="openGoModal()">IR</button>
-  <button class="nav-item" onclick="showCategory('Jantares',this)">
+  <button type="button" class="ir-button" onclick="openGoModal()">IR</button>
+  <button type="button" class="nav-item" onclick="showCategory('Jantares',this)">
     <span class="nav-icon">♧</span><span>Jantares</span>
   </button>
-  <button class="nav-item" onclick="showCategory('Outros',this)">
+  <button type="button" class="nav-item" onclick="showCategory('Outros',this)">
     <span class="nav-icon">✧</span><span>Outros</span>
   </button>
 </nav>
 
 <div class="modal-backdrop" id="goModal">
   <div class="modal">
-    <button class="close-x" onclick="closeModal('goModal')">×</button>
+    <button type="button" class="close-x" onclick="closeModal('goModal')">×</button>
     <h3>Para onde vamos?</h3>
     <label>Ir diretamente para uma data</label>
     <input type="date" id="goDate" min="2027-01-01" max="2027-12-31">
     <label>Ou escolher um mês</label>
     <select id="goMonth"></select>
     <div class="modal-buttons">
-      <button onclick="closeModal('goModal')">Cancelar</button>
-      <button class="save" onclick="goToPlace()">Vamos!</button>
+      <button type="button" onclick="closeModal('goModal')">Cancelar</button>
+      <button type="button" class="save" onclick="goToPlace()">Vamos!</button>
     </div>
   </div>
 </div>
 
 <div class="modal-backdrop" id="eventModal">
   <div class="modal">
-    <button class="close-x" onclick="closeModal('eventModal')">×</button>
+    <button type="button" class="close-x" onclick="closeModal('eventModal')">×</button>
     <h3>Novo momento</h3>
     <label>O que vamos fazer?</label>
     <input id="eventTitle" placeholder="Escreve aqui...">
@@ -498,17 +498,5 @@ header{text-align:center;padding:6px 0 14px}
     <label>Notas (opcional)</label>
     <textarea id="eventNotes" placeholder="Mais algum pormenor..."></textarea>
     <div class="modal-buttons">
-      <button onclick="closeModal('eventModal')">Cancelar</button>
-      <button class="save" onclick="saveEvent()">Guardar</button>
-    </div>
-  </div>
-</div>
-
-<script>
-const YEAR = 2027;
-const MONTHS = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const WEEK = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
-const HOLIDAYS = {
-  '2027-01-01':'Ano Novo',
-  '2027-03-26':'Sexta-feira Santa',
-  '2027-03-28':'Domi
+      <button type="button" onclick="closeModal('eventModal')">Cancelar</button>
+      <button type="butt
