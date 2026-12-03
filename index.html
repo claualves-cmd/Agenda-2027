@@ -52,25 +52,36 @@ header{text-align:center;padding:6px 0 14px}
 
 /* BARRA DE FERRAMENTAS DA PÁGINA */
 .writing-bar{
-  display:none;max-width:950px;margin:0 auto 12px;padding:8px 14px;
-  background:#f4f8fcdd;border:1px solid #c9daeb;border-radius:16px;
-  backdrop-filter:blur(8px);
-  box-shadow:0 6px 20px #2d527814;align-items:center;
+  display:none;max-width:950px;margin:0 auto 14px;padding:6px 10px;
+  background:#f7fafecc;border:1px solid #d5e3f0;border-radius:999px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 8px 24px #24395210;align-items:center;
   justify-content:space-between;gap:8px;flex-wrap:wrap;
 }
 .writing-bar.visible{display:flex}
-.tool-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tool-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .pill-btn{
-  border:1px solid #c5d8ea;background:#fbfdff;color:var(--blue-deep);
-  border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;
-  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid transparent;background:transparent;color:#4a6887;
+  border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600;
+  letter-spacing:.2px;display:inline-flex;align-items:center;gap:6px;
+  transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;
 }
-.pill-btn.active{background:var(--blue-mid);color:#fff;border-color:var(--blue-mid)}
+.pill-btn:hover{
+  background:#e9f1f9;color:var(--blue-deep);
+}
+.pill-btn.active{
+  background:linear-gradient(135deg,#5a86b3 0%,var(--blue-mid) 100%);
+  color:#fff;border-color:#4d79a6;box-shadow:0 3px 10px #2d527829;
+}
 .ink-swatch{
-  width:20px;height:20px;border-radius:50%;border:2px solid #fff;
-  box-shadow:0 0 0 1px #b8cde2;padding:0;
+  width:18px;height:18px;border-radius:50%;border:2px solid #fbfdff;
+  box-shadow:0 0 0 1px #b5c9de;padding:0;
+  transition:transform .16s ease,box-shadow .16s ease;
 }
-.ink-swatch.active{transform:scale(1.15);box-shadow:0 0 0 2px var(--blue-deep)}
+.ink-swatch.active{
+  transform:scale(1.15);
+  box-shadow:0 0 0 2px var(--blue-deep);
+}
 
 /* LIVRO E CAPA FECHADA */
 .book-wrap{perspective:1800px;max-width:950px;margin:0 auto;position:relative}
@@ -392,18 +403,18 @@ header{text-align:center;padding:6px 0 14px}
 
   <div class="writing-bar" id="writingBar">
     <div class="tool-row">
-      <button type="button" class="pill-btn" id="btnCloseCover" onclick="closeCover()">📕 Fechar</button>
-      <button type="button" class="pill-btn active" id="modeKeyboardBtn" onclick="setWriteMode('keyboard')">⌨️ Teclado</button>
-      <button type="button" class="pill-btn" id="modePenBtn" onclick="setWriteMode('pen')">✒️ Caneta</button>
-      <button type="button" class="pill-btn" onclick="triggerPrintUpload()">🖼️ Guardar print</button>
+      <button type="button" class="pill-btn" id="btnCloseCover" onclick="closeCover()">← Capa</button>
+      <button type="button" class="pill-btn active" id="modeKeyboardBtn" onclick="setWriteMode('keyboard')">Teclado</button>
+      <button type="button" class="pill-btn" id="modePenBtn" onclick="setWriteMode('pen')">Caneta</button>
+      <button type="button" class="pill-btn" onclick="triggerPrintUpload()">+ Print</button>
       <input type="file" id="printFileInput" accept="image/*" style="display:none" onchange="handlePrintFile(event)">
     </div>
     <div class="tool-row" id="penPalette" style="display:none">
       <button type="button" class="ink-swatch active" data-ink="#243952" style="background:#243952" title="Azul-tinta"></button>
       <button type="button" class="ink-swatch" data-ink="#2d5278" style="background:#2d5278" title="Azul-marinho"></button>
       <button type="button" class="ink-swatch" data-ink="#81515d" style="background:#81515d" title="Rosa-vinho"></button>
-      <button type="button" class="pill-btn" id="eraserBtn" onclick="toggleEraser()">🧽 Borracha</button>
-      <button type="button" class="pill-btn" onclick="clearPageInk()">🗑️ Limpar</button>
+      <button type="button" class="pill-btn" id="eraserBtn" onclick="toggleEraser()">Borracha</button>
+      <button type="button" class="pill-btn" onclick="clearPageInk()">Limpar</button>
     </div>
   </div>
 
@@ -412,8 +423,8 @@ header{text-align:center;padding:6px 0 14px}
     <div class="cover-overlay" id="coverOverlay" onclick="openAgendaAtToday()">
       <div class="cover-inner">
         <div class="cover-script">Agenda da Raquel</div>
-        <div class="cover-year">2027</div>
-        <div class="cover-sub">365 páginas · 12 meses, 1000 possibilidades</div>
+        <div class="cover-year">2026 · 2028</div>
+        <div class="cover-sub">De hoje até 2028 · 12 meses, 1000 possibilidades</div>
         <div class="cover-cta">Toca na capa para abrir</div>
       </div>
       <div class="cover-ribbon"></div>
@@ -530,7 +541,7 @@ header{text-align:center;padding:6px 0 14px}
       A agenda abre no dia em que estamos. Escolhe outra data se quiseres navegar ou fazer marcações noutro dia.
     </p>
     <label>Escolher outra data (navegar ou marcar)</label>
-    <input type="date" id="goDate" min="2027-01-01" max="2027-12-31">
+    <input type="date" id="goDate" min="2026-01-01" max="2028-12-31">
     <label>Ou escolher um mês</label>
     <select id="goMonth"></select>
     <div class="modal-buttons">
@@ -547,7 +558,7 @@ header{text-align:center;padding:6px 0 14px}
     <label>O que vamos fazer?</label>
     <input id="eventTitle" placeholder="Escreve aqui...">
     <label>Data do compromisso</label>
-    <input type="date" id="eventDate" min="2027-01-01" max="2027-12-31">
+    <input type="date" id="eventDate" min="2026-01-01" max="2028-12-31">
     <label>Hora</label>
     <input type="time" id="eventTime" value="09:00">
     <label>Categoria</label>
@@ -598,10 +609,26 @@ header{text-align:center;padding:6px 0 14px}
 <div class="toast-msg" id="toastMsg"></div>
 
 <script>
-const YEAR = 2027;
+const START_YEAR = 2026;
+const END_YEAR = 2028;
 const MONTHS = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const WEEK = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 const HOLIDAYS = {
+  // 2026
+  '2026-01-01':'Ano Novo',
+  '2026-04-03':'Sexta-feira Santa',
+  '2026-04-05':'Domingo de Páscoa',
+  '2026-04-25':'Dia da Liberdade',
+  '2026-05-01':'Dia do Trabalhador',
+  '2026-06-04':'Corpo de Deus',
+  '2026-06-10':'Dia de Portugal',
+  '2026-08-15':'Assunção de Nossa Senhora',
+  '2026-10-05':'Implantação da República',
+  '2026-11-01':'Dia de Todos os Santos',
+  '2026-12-01':'Restauração da Independência',
+  '2026-12-08':'Imaculada Conceição',
+  '2026-12-25':'Natal',
+  // 2027
   '2027-01-01':'Ano Novo',
   '2027-03-26':'Sexta-feira Santa',
   '2027-03-28':'Domingo de Páscoa',
@@ -614,18 +641,37 @@ const HOLIDAYS = {
   '2027-11-01':'Dia de Todos os Santos',
   '2027-12-01':'Restauração da Independência',
   '2027-12-08':'Imaculada Conceição',
-  '2027-12-25':'Natal'
+  '2027-12-25':'Natal',
+  // 2028 (bissexto)
+  '2028-01-01':'Ano Novo',
+  '2028-04-14':'Sexta-feira Santa',
+  '2028-04-16':'Domingo de Páscoa',
+  '2028-04-25':'Dia da Liberdade',
+  '2028-05-01':'Dia do Trabalhador',
+  '2028-06-10':'Dia de Portugal',
+  '2028-06-15':'Corpo de Deus',
+  '2028-08-15':'Assunção de Nossa Senhora',
+  '2028-10-05':'Implantação da República',
+  '2028-11-01':'Dia de Todos os Santos',
+  '2028-12-01':'Restauração da Independência',
+  '2028-12-08':'Imaculada Conceição',
+  '2028-12-25':'Natal'
 };
 
-const DAYS_2027 = [];
-for (let i = 0; i < 365; i++) {
-  const d = new Date(YEAR, 0, 1 + i);
-  const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  DAYS_2027.push({ index: i, key, date: d });
+const ALL_DAYS = [];
+{
+  const cursor = new Date(START_YEAR, 0, 1);
+  const limit = new Date(END_YEAR, 11, 31);
+  let idx = 0;
+  while (cursor <= limit) {
+    const key = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
+    ALL_DAYS.push({ index: idx++, key, date: new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate()) });
+    cursor.setDate(cursor.getDate() + 1);
+  }
 }
 
-let current = new Date(YEAR, 0, 1);
-let selectedDate = '2027-01-01';
+let current = new Date(2026, 11, 3);
+let selectedDate = '2026-12-03';
 let data = JSON.parse(localStorage.getItem('agendaRaquelData') || '{"events":[],"notes":{},"ink":{},"prints":{}}');
 if (!data.notes) data.notes = {};
 if (!data.events) data.events = [];
@@ -674,15 +720,20 @@ function niceDate(key) {
   });
 }
 
-function getTodayKeyIn2027() {
+function getRealTodayKey() {
   const now = new Date();
-  const safeDay = Math.min(now.getDate(), new Date(YEAR, now.getMonth() + 1, 0).getDate());
-  return dateKey(YEAR, now.getMonth(), safeDay);
+  const key = dateKey(now.getFullYear(), now.getMonth(), now.getDate());
+  if (ALL_DAYS.some(d => d.key === key)) return key;
+  return now.getFullYear() < START_YEAR ? ALL_DAYS[0].key : ALL_DAYS[ALL_DAYS.length - 1].key;
 }
 
 function getDayIndex(key) {
-  const idx = DAYS_2027.findIndex(item => item.key === key);
+  const idx = ALL_DAYS.findIndex(item => item.key === key);
   return idx >= 0 ? idx : 0;
+}
+
+function isValidAgendaDate(key) {
+  return ALL_DAYS.some(d => d.key === key);
 }
 
 function eventsOn(key) { return data.events.filter(e => e.date === key); }
@@ -698,7 +749,7 @@ function syncChromeState() {
 }
 
 function openAgendaAtToday() {
-  const todayKey = getTodayKeyIn2027();
+  const todayKey = getRealTodayKey();
   isAgendaOpen = true;
   coverOverlay.classList.add('opened');
   bookEl.classList.add('open');
@@ -719,7 +770,7 @@ function handleIrButton() {
   if (!isAgendaOpen) {
     openAgendaAtToday();
   } else {
-    const todayKey = getTodayKeyIn2027();
+    const todayKey = getRealTodayKey();
     openDay(todayKey, true);
   }
   openGoModal(true);
@@ -757,7 +808,7 @@ function renderMonth() {
       b.type = 'button';
       b.className = 'day';
       if (key === selectedDate) b.classList.add('selected');
-      if (key === getTodayKeyIn2027()) b.classList.add('today');
+      if (key === getRealTodayKey()) b.classList.add('today');
       if (HOLIDAYS[key]) b.classList.add('holiday');
       if (monthHasEvents(y, m, d)) b.classList.add('has-event');
       b.textContent = d;
@@ -778,8 +829,8 @@ function renderMonth() {
 
 function stepDay(delta) {
   const nextIdx = getDayIndex(selectedDate) + delta;
-  if (nextIdx >= 0 && nextIdx < DAYS_2027.length) {
-    openDay(DAYS_2027[nextIdx].key, true);
+  if (nextIdx >= 0 && nextIdx < ALL_DAYS.length) {
+    openDay(ALL_DAYS[nextIdx].key, true);
   }
 }
 
@@ -915,7 +966,7 @@ function openDay(key, animate = false) {
 
   document.getElementById('dailyTitle').textContent = `Dia ${d}`;
   document.getElementById('dailyDate').textContent = niceDate(key);
-  document.getElementById('dayProgressLabel').textContent = `Página ${idx + 1} de 365`;
+  document.getElementById('dayProgressLabel').textContent = `Dia ${idx + 1} de ${ALL_DAYS.length} · ${y}`;
 
   const holidayEl = document.getElementById('dailyHoliday');
   if (HOLIDAYS[key]) {
@@ -941,7 +992,7 @@ function openDay(key, animate = false) {
     input.className = 'hour-input';
     if (writeMode === 'pen') input.classList.add('pen-locked');
     input.rows = 1;
-    input.placeholder = 'Escreve aqui...';
+    input.placeholder = '';
     input.value = data.notes[key + '-' + pad(h)] || '';
     input.oninput = () => {
       data.notes[key + '-' + pad(h)] = input.value;
@@ -1154,51 +1205,52 @@ function openGoModal(defaultToday = false) {
     bookEl.classList.add('open');
     writingBar.classList.add('visible');
     syncChromeState();
-    openDay(getTodayKeyIn2027(), true);
+    openDay(getRealTodayKey(), true);
   }
-  const todayKey = getTodayKeyIn2027();
+  const todayKey = getRealTodayKey();
   const baseDate = defaultToday ? todayKey : (selectedDate || todayKey);
   const [y, m] = baseDate.split('-').map(Number);
 
   const sel = document.getElementById('goMonth');
   sel.innerHTML = '';
-  MONTHS.forEach((monthLabel, i) => {
-    const opt = document.createElement('option');
-    opt.value = i;
-    opt.textContent = monthLabel[0].toUpperCase() + monthLabel.slice(1) + ' ' + YEAR;
-    if (i === (m - 1)) opt.selected = true;
-    sel.appendChild(opt);
-  });
+  for (let yr = START_YEAR; yr <= END_YEAR; yr++) {
+    MONTHS.forEach((monthLabel, i) => {
+      const opt = document.createElement('option');
+      opt.value = `${yr}-${i}`;
+      opt.textContent = monthLabel[0].toUpperCase() + monthLabel.slice(1) + ' ' + yr;
+      if (yr === y && i === (m - 1)) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
   document.getElementById('goDate').value = baseDate;
   document.getElementById('goModal').style.display = 'flex';
 }
 
-function goToPlaceAndOptionModal() {
+function applyGoSelection() {
   const chosenDate = document.getElementById('goDate').value;
-  closeModal('goModal');
-  if (chosenDate && chosenDate.startsWith(YEAR + '-')) {
+  if (chosenDate && isValidAgendaDate(chosenDate)) {
     openDay(chosenDate, true);
-    openEventModal();
-  } else {
-    const m = Number(document.getElementById('goMonth').value);
-    current = new Date(YEAR, m, 1);
-    selectedDate = dateKey(YEAR, m, 1);
-    showMonth();
-    openEventModal();
+    return true;
   }
+  const rawMonth = document.getElementById('goMonth').value || '2026-11';
+  const [yrStr, mStr] = rawMonth.split('-');
+  const yr = Number(yrStr);
+  const m = Number(mStr);
+  current = new Date(yr, m, 1);
+  selectedDate = dateKey(yr, m, 1);
+  showMonth();
+  return true;
+}
+
+function goToPlaceAndOptionModal() {
+  applyGoSelection();
+  closeModal('goModal');
+  openEventModal();
 }
 
 function goToPlace() {
-  const chosenDate = document.getElementById('goDate').value;
+  applyGoSelection();
   closeModal('goModal');
-  if (chosenDate && chosenDate.startsWith(YEAR + '-')) {
-    openDay(chosenDate, true);
-  } else {
-    const m = Number(document.getElementById('goMonth').value);
-    current = new Date(YEAR, m, 1);
-    selectedDate = dateKey(YEAR, m, 1);
-    showMonth();
-  }
 }
 
 function openEventModal() {
@@ -1220,6 +1272,8 @@ function shiftDateKey(key, deltaDays) {
   return dateKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
 }
 
+if (!Array.isArray(data.alarms)) data.alarms = [];
+
 function saveEvent() {
   const title = document.getElementById('eventTitle').value.trim();
   const targetDate = document.getElementById('eventDate').value || selectedDate;
@@ -1232,51 +1286,58 @@ function saveEvent() {
   const use24h = document.getElementById('preset24h').checked;
   const useSame = document.getElementById('presetSameDay').checked;
 
-  const entriesToCreate = [];
+  const alarmsToCreate = [];
 
   if (use48h) {
     const d48 = shiftDateKey(targetDate, -2);
-    if (d48.startsWith(YEAR + '-')) {
-      entriesToCreate.push({
+    if (isValidAgendaDate(d48)) {
+      alarmsToCreate.push({
         id: Date.now() + Math.random(),
-        title: `⏰ ${title}`,
-        date: d48,
-        time,
+        title,
+        eventDate: targetDate,
+        eventTime: time,
+        alarmDate: d48,
+        alarmTime: time,
+        type: '48h antes',
         category,
-        alarmTag: '48h antes',
-        notes: notes || `Alarme 48h antes de ${niceDate(targetDate)} às ${time}`
+        notes
       });
     }
   }
 
   if (use24h) {
     const dPrev = shiftDateKey(targetDate, -1);
-    if (dPrev.startsWith(YEAR + '-')) {
-      entriesToCreate.push({
+    if (isValidAgendaDate(dPrev)) {
+      alarmsToCreate.push({
         id: Date.now() + Math.random(),
-        title: `⏰ ${title}`,
-        date: dPrev,
-        time: '24:00',
+        title,
+        eventDate: targetDate,
+        eventTime: time,
+        alarmDate: dPrev,
+        alarmTime: '24:00',
+        type: '24:00',
         category,
-        alarmTag: '24:00',
-        notes: notes || `Alarme 24:00 véspera de ${niceDate(targetDate)} (${time})`
+        notes
       });
     }
   }
 
+  if (alarmsToCreate.length) {
+    data.alarms.push(...alarmsToCreate);
+  }
+
   if (useSame || (!use48h && !use24h)) {
-    entriesToCreate.push({
+    data.events.push({
       id: Date.now() + Math.random(),
       title,
       date: targetDate,
       time,
       category,
-      alarmTag: (use48h || use24h) ? 'Próprio dia' : '',
+      alarmTag: '',
       notes
     });
   }
 
-  data.events.push(...entriesToCreate);
   saveData();
   closeModal('eventModal');
 
@@ -1285,8 +1346,8 @@ function saveEvent() {
   else renderMonth();
 
   showToast(
-    entriesToCreate.length > 1
-      ? `${entriesToCreate.length} alarmes/registos colados`
+    alarmsToCreate.length
+      ? `Compromisso guardado e ${alarmsToCreate.length} alarme(s) definido(s)`
       : 'Guardado na agenda'
   );
 }
