@@ -986,23 +986,57 @@ function openDay(key, animate = false) {
     row.className = 'hour-row';
     const label = document.createElement('div');
     label.className = 'hour-label';
-    label.textContent = pad(h) + ':00';
+    const slotTime = pad(h) + ':00';
+    const slotId = key + '-' + pad(h);
+    label.textContent = slotTime;
 
     const input = document.createElement('textarea');
     input.className = 'hour-input';
     if (writeMode === 'pen') input.classList.add('pen-locked');
     input.rows = 1;
     input.placeholder = '';
-    input.value = data.notes[key + '-' + pad(h)] || '';
+    input.value = data.notes[slotId] || '';
     input.oninput = () => {
-      data.notes[key + '-' + pad(h)] = input.value;
+      data.notes[slotId] = input.value;
       saveData();
+    };
+    input.onkeydown = (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        const text = input.value.trim();
+        data.notes[slotId] = input.value;
+        const existingIdx = data.events.findIndex(ev => ev.quickSlotId === slotId);
+        if (!text) {
+          if (existingIdx !== -1) {
+            data.events.splice(existingIdx, 1);
+            saveData();
+            renderMonth();
+            showToast('Compromisso removido');
+          }
+          return;
+        }
+        const entry = {
+          id: existingIdx !== -1 ? data.events[existingIdx].id : (Date.now() + Math.random()),
+          quickSlotId: slotId,
+          title: text,
+          date: key,
+          time: slotTime,
+          category: currentCategory || 'Reuniões',
+          alarmTag: '',
+          notes: ''
+        };
+        if (existingIdx !== -1) data.events[existingIdx] = entry;
+        else data.events.push(entry);
+        saveData();
+        renderMonth();
+        showToast(`Compromisso marcado às ${slotTime}`);
+      }
     };
     row.append(label, input);
     hoursContainer.appendChild(row);
   }
 
-  const ev = eventsOn(key);
+  const ev = eventsOn(key).filter(e => !e.quickSlotId);
   ev.forEach(e => {
     const row = document.createElement('div');
     row.className = 'hour-row';
